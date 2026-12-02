@@ -1,6 +1,4 @@
-
-
-
+// 1. Menú móvil responsive
 const botonMenu = document.getElementById('boton-menu');
 const navegacion = document.getElementById('navegacion');
 
@@ -11,70 +9,67 @@ function cambiarMenu() {
 }
 
 botonMenu.addEventListener('click', cambiarMenu);
-for (const enlace of navegacion.querySelectorAll('a')) {
-    enlace.addEventListener('click', function () {
-        if (navegacion.classList.contains('abierto')) {
-            cambiarMenu();
-        }
+
+// 2. Navegación por secciones independientes
+const vistas = document.querySelectorAll('.vista');
+const enlacesNav = document.querySelectorAll('.navegacion a, .enlace-carrito');
+
+function mostrarVista(nombre) {
+    for (const vista of vistas) {
+        vista.hidden = vista.id !== 'vista-' + nombre;
+    }
+    for (const enlace of enlacesNav) {
+        enlace.classList.toggle('activo', enlace.dataset.vista === nombre);
+    }
+    if (navegacion.classList.contains('abierto')) {
+        cambiarMenu();
+    }
+    window.scrollTo(0, 0);
+}
+
+for (const enlace of document.querySelectorAll('[data-vista]')) {
+    enlace.addEventListener('click', function (evento) {
+        evento.preventDefault();
+        mostrarVista(enlace.dataset.vista);
     });
 }
 
-
-const buscador = document.getElementById('buscador');
-const filtro = document.getElementById('filtro');
-const grupos = document.querySelectorAll('.grupo-catalogo');
-const resultados = document.getElementById('resultados');
-
-
+// 3. Buscador de productos por categoría
 function normalizar(texto) {
     return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-function buscarProductos() {
-    const texto = normalizar(buscador.value.trim());
+function buscarEnLista(idInput, idLista, idResultado) {
+    const texto = normalizar(document.getElementById(idInput).value.trim());
+    const productos = document.getElementById(idLista).querySelectorAll('.producto');
     let cantidad = 0;
-    for (const grupo of grupos) {
-        let visibles = 0;
-        for (const producto of grupo.querySelectorAll('.producto')) {
-            const nombre = normalizar(producto.querySelector('h3').textContent);
-            const coincideNombre = nombre.includes(texto);
-            const coincideCategoria = filtro.value === 'todos' || filtro.value === grupo.id;
-            producto.hidden = !(coincideNombre && coincideCategoria);
-            if (!producto.hidden) {
-                visibles++;
-                cantidad++;
-            }
-        }
-        grupo.hidden = visibles === 0;
+
+    for (const producto of productos) {
+        const nombre = normalizar(producto.querySelector('h3').textContent);
+        const coincide = nombre.includes(texto);
+        producto.hidden = !coincide;
+        if (coincide) cantidad++;
     }
-    resultados.textContent = cantidad === 0 ? 'No se encontraron referencias.' : cantidad + ' referencias disponibles.';
+
+    document.getElementById(idResultado).textContent =
+        cantidad === 0 ? 'No se encontraron referencias.' : cantidad + ' referencias disponibles.';
 }
 
-function filtrarCategoria() {
-    buscarProductos();
-}
+document.getElementById('buscar-proteinas').addEventListener('input', function () {
+    buscarEnLista('buscar-proteinas', 'lista-proteinas', 'res-proteinas');
+});
 
-function limpiarFiltros() {
-    buscador.value = '';
-    filtro.value = 'todos';
-    buscarProductos();
-}
+document.getElementById('buscar-creatinas').addEventListener('input', function () {
+    buscarEnLista('buscar-creatinas', 'lista-creatinas', 'res-creatinas');
+});
 
-buscador.addEventListener('input', buscarProductos);
-filtro.addEventListener('change', filtrarCategoria);
-document.getElementById('limpiar').addEventListener('click', limpiarFiltros);
-
-
-for (const enlace of document.querySelectorAll('a[href="#proteinas"], a[href="#creatinas"]')) {
-    enlace.addEventListener('click', limpiarFiltros);
-}
-
-
+// 4. Carrito de compras y pedido directo por WhatsApp
 let carrito = [];
 const listaCarrito = document.getElementById('lista-carrito');
 const cantidadCarrito = document.getElementById('cantidad-carrito');
 const totalCarrito = document.getElementById('total-carrito');
 const vaciarCarrito = document.getElementById('vaciar-carrito');
+const pedirWhatsapp = document.getElementById('pedir-whatsapp');
 const estadoCarrito = document.getElementById('estado-carrito');
 
 function formatoPrecio(precio) {
@@ -98,12 +93,12 @@ function agregarProducto(evento) {
         carrito.push({ nombre: nombre, precio: precio, cantidad: 1 });
     }
     actualizarCarrito();
-    estadoCarrito.textContent = 'Referencia agregada a la demostración: ' + nombre + '.';
-    
+    estadoCarrito.textContent = 'Producto agregado: ' + nombre + '.';
+
     boton.textContent = 'Agregado ✓';
     clearTimeout(boton.temporizador);
     boton.temporizador = setTimeout(function () {
-        boton.textContent = 'Agregar al carrito demo';
+        boton.textContent = 'Agregar al carrito';
     }, 900);
 }
 
@@ -113,13 +108,14 @@ function quitarProducto(indice) {
         carrito.splice(indice, 1);
     }
     actualizarCarrito();
-    estadoCarrito.textContent = 'Se quitó una unidad de la demostración.';
+    estadoCarrito.textContent = 'Se quitó una unidad del carrito.';
 }
 
 function actualizarCarrito() {
     listaCarrito.textContent = '';
     let total = 0;
     let cantidad = 0;
+
     for (let i = 0; i < carrito.length; i++) {
         const producto = carrito[i];
         total += producto.precio * producto.cantidad;
@@ -134,15 +130,33 @@ function actualizarCarrito() {
         quitar.type = 'button';
         quitar.className = 'boton boton-borde';
         quitar.textContent = 'Quitar 1';
-        quitar.setAttribute('aria-label', 'Quitar una unidad de ' + producto.nombre);
         quitar.addEventListener('click', function () { quitarProducto(i); });
+
         fila.append(nombre, subtotal, quitar);
         listaCarrito.appendChild(fila);
     }
+
     cantidadCarrito.textContent = cantidad;
     totalCarrito.textContent = formatoPrecio(total);
     document.getElementById('carrito-vacio').hidden = cantidad !== 0;
     vaciarCarrito.disabled = cantidad === 0;
+    pedirWhatsapp.disabled = cantidad === 0;
+}
+
+function enviarPedidoWhatsapp() {
+    if (carrito.length === 0) return;
+    let texto = 'Hola PLATINO, quiero cotizar el siguiente pedido:\n';
+    let total = 0;
+
+    for (const producto of carrito) {
+        const subtotal = producto.precio * producto.cantidad;
+        total += subtotal;
+        texto += '- ' + producto.nombre + ' x' + producto.cantidad + ' (' + formatoPrecio(subtotal) + ')\n';
+    }
+    texto += 'Total estimado: ' + formatoPrecio(total);
+
+    const url = 'https://wa.me/573229268803?text=' + encodeURIComponent(texto);
+    window.open(url, '_blank');
 }
 
 for (const boton of document.querySelectorAll('.agregar')) {
@@ -152,10 +166,12 @@ for (const boton of document.querySelectorAll('.agregar')) {
 vaciarCarrito.addEventListener('click', function () {
     carrito = [];
     actualizarCarrito();
-    estadoCarrito.textContent = 'El carrito demo está vacío.';
+    estadoCarrito.textContent = 'El carrito ha sido vaciado.';
 });
 
+pedirWhatsapp.addEventListener('click', enviarPedidoWhatsapp);
 
+// 5. Preguntas frecuentes desplegables
 function cambiarPregunta(evento) {
     const boton = evento.currentTarget;
     const respuesta = document.getElementById(boton.getAttribute('aria-controls'));
@@ -168,7 +184,7 @@ for (const boton of document.querySelectorAll('.boton-pregunta')) {
     boton.addEventListener('click', cambiarPregunta);
 }
 
-
+// 6. Validación local del formulario de contacto
 const formulario = document.getElementById('formulario');
 const nombre = document.getElementById('nombre');
 const correo = document.getElementById('correo');
@@ -201,7 +217,7 @@ function validarFormulario(evento) {
         valido = false;
     }
     if (valido) {
-        estadoFormulario.textContent = 'Datos válidos. Esta es una prueba local; no se envió ningún mensaje.';
+        estadoFormulario.textContent = 'Datos validados correctamente. Esta página valida localmente; usa los botones de WhatsApp o correo para comunicarte de inmediato.';
         formulario.reset();
     } else {
         formulario.querySelector('[aria-invalid="true"]').focus();

@@ -3,248 +3,328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="PLATINO, prototipo académico de catálogo de suplementos. Explora las referencias y las funciones de demostración.">
-    <title>PLATINO | Catálogo de suplementos</title>
+    <meta name="description" content="PLATINO Suplementación Deportiva. Proteínas y creatinas de las mejores marcas con envíos a todo Colombia.">
+    <title>PLATINO | Suplementación Deportiva</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/script.js" defer></script>
 </head>
 <body>
-    <a class="salto" href="#inicio">Ir al contenido</a>
     <header class="encabezado">
         <div class="contenedor barra">
-            <a class="marca" href="#inicio" aria-label="Platino, inicio">PLATI<span>NO</span></a>
+            <a class="marca" href="#inicio" data-vista="inicio" aria-label="PLATINO, inicio">
+                <span class="marca-texto">
+                    <span class="marca-plata">PLATI</span><span class="marca-n">N</span><span class="marca-plata">O</span>
+                </span>
+                <svg class="marca-icono" viewBox="0 0 36 44" aria-hidden="true">
+                    <circle cx="16" cy="12" r="4" fill="#f5b800"/>
+                    <path d="M14 2 C30 11 34 27 17 42 C24 31 24 24 18 22 C13 20 8 20 3 20 C11 17 18 17 22 15 C24 11 21 6 14 2 Z" fill="#c7cbd1"/>
+                </svg>
+            </a>
+
             <button id="boton-menu" class="boton-menu" type="button" aria-controls="navegacion" aria-expanded="false">☰ Menú</button>
+
             <nav id="navegacion" class="navegacion" aria-label="Navegación principal">
-                <a href="#inicio">Inicio</a>
-                <a href="#proteinas">Proteínas</a>
-                <a href="#creatinas">Creatinas</a>
-                <a href="#contacto">Contacto</a>
+                <a href="#inicio" data-vista="inicio" class="activo">Inicio</a>
+                <a href="#proteinas" data-vista="proteinas">Proteínas</a>
+                <a href="#creatinas" data-vista="creatinas">Creatinas</a>
+                <a href="#contacto" data-vista="contacto">Contacto</a>
             </nav>
-            <a class="enlace-carrito" href="#carrito">Carrito demo (<span id="cantidad-carrito">0</span>)</a>
+
+            <a class="enlace-carrito" href="#carrito" data-vista="carrito">
+                Carrito <span id="cantidad-carrito" class="insignia">0</span>
+            </a>
         </div>
     </header>
+
     <main>
-        
-        <section id="inicio" class="hero">
-            <div class="contenedor hero-contenido">
-                <p class="etiqueta">PLATINO / CATÁLOGO DIGITAL</p>
-                <h1>Conoce nuestro<br>catálogo de <span>suplementos.</span></h1>
-                <p class="descripcion">Explora las referencias de proteínas y creatinas en un solo lugar. Consulta su presentación y compara los precios de ejemplo.</p>
-                <div class="acciones">
-                    <a class="boton" href="#proteinas">Ver proteínas</a>
-                    <a class="boton boton-secundario" href="#creatinas">Ver creatinas</a>
+        <!-- SECCIÓN 1: INICIO -->
+        <div id="vista-inicio" class="vista">
+            <section class="hero">
+                <div class="contenedor hero-contenido">
+                    <p class="etiqueta">PLATINO · SUPLEMENTACIÓN DEPORTIVA</p>
+                    <h1>Potencia tu rendimiento con <span>suplementos originales.</span></h1>
+                    <p class="descripcion">Encuentra proteínas y creatinas seleccionadas para apoyar tus metas de fuerza, masa muscular y recuperación. Asesoría directa y despachos a todo el país.</p>
+                    <div class="acciones">
+                        <a class="boton" href="#proteinas" data-vista="proteinas">Ver proteínas</a>
+                        <a class="boton boton-secundario" href="#creatinas" data-vista="creatinas">Ver creatinas</a>
+                    </div>
+                    <p class="nota-hero">Envíos seguros a todo Colombia · Atención personalizada por WhatsApp.</p>
                 </div>
-                <p class="nota-hero">Proyecto académico · No se realizan compras ni envíos reales.</p>
-            </div>
-        </section>
-        <section class="confianza" aria-label="Características del catálogo">
-            <div class="contenedor confianza-lista">
-                <p>✓ Referencias organizadas</p><p>✓ Catálogo digital</p><p>✓ Precios de ejemplo en COP</p><p>✓ Navegación sencilla</p>
-            </div>
-        </section>
-        
-        <section class="seccion contenedor" id="destacados">
-            <p class="etiqueta">SELECCIÓN PLATINO</p>
-            <h2>Productos destacados</h2>
-            <p class="subtitulo">Tres referencias de nuestro catálogo de demostración.</p>
-            <div class="rejilla">
+            </section>
+
+            <section class="confianza" aria-label="Beneficios de la tienda">
+                <div class="contenedor confianza-lista">
+                    <p>✓ Productos 100% originales</p>
+                    <p>✓ Envíos a todo Colombia</p>
+                    <p>✓ Precios claros en COP</p>
+                    <p>✓ Asesoría directa</p>
+                </div>
+            </section>
+
+            <section class="seccion contenedor">
+                <p class="etiqueta">LOS MÁS PEDIDOS</p>
+                <h2>Productos destacados</h2>
+                <p class="subtitulo">Nuestras referencias favoritas para llevar tu entrenamiento al siguiente nivel.</p>
+                <div class="rejilla">
                     <article class="tarjeta">
-                        <img src="assets/img/01-whey-protein-2lb.webp" alt="Envase de Whey Protein 2 lb" width="720" height="540" loading="lazy">
+                        <img src="assets/img/01-whey-protein-2lb.webp" alt="Envase de Whey Protein 2 lb Optimum Nutrition" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Whey Protein 2 lb</h3>
-                            <p>Optimum Nutrition · vainilla</p>
+                            <p>Optimum Nutrition · Vainilla</p>
                             <p class="precio">$189.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Whey Protein 2 lb" data-precio="189900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Whey Protein 2 lb" data-precio="189900">Agregar al carrito</button>
                         </div>
                     </article>
                     <article class="tarjeta">
-                        <img src="assets/img/07-creatina-monohidrato-300g.webp" alt="Envase de Creatina Monohidrato 300 g" width="720" height="540" loading="lazy">
+                        <img src="assets/img/07-creatina-monohidrato-300g.webp" alt="Envase de Creatina Monohidrato 300 g Nutricost" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Creatina Monohidrato 300 g</h3>
-                            <p>Nutricost · sin sabor</p>
+                            <p>Nutricost · Sin sabor</p>
                             <p class="precio">$99.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Creatina Monohidrato 300 g" data-precio="99900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Creatina Monohidrato 300 g" data-precio="99900">Agregar al carrito</button>
                         </div>
                     </article>
                     <article class="tarjeta">
-                        <img src="assets/img/02-whey-isolate-2lb.webp" alt="Envase de Whey Isolate 2 lb" width="720" height="540" loading="lazy">
+                        <img src="assets/img/02-whey-isolate-2lb.webp" alt="Envase de Whey Isolate 2 lb IMN Nutrition" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Whey Isolate 2 lb</h3>
-                            <p>IMN Nutrition · vainilla</p>
+                            <p>IMN Nutrition · Vainilla</p>
                             <p class="precio">$239.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Whey Isolate 2 lb" data-precio="239900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Whey Isolate 2 lb" data-precio="239900">Agregar al carrito</button>
                         </div>
                     </article>
-            </div>
-        </section>
-        
-        <section class="seccion catalogo" id="catalogo">
-            <div class="contenedor">
-                <p class="etiqueta">EXPLORA LAS REFERENCIAS</p>
-                <h2>Catálogo de productos</h2>
-                <div class="controles">
-                    <div class="campo">
-                        <label for="buscador">Buscar producto</label>
-                        <input id="buscador" type="search" placeholder="Ej. Whey, creatina...">
-                    </div>
-                    <div class="campo">
-                        <label for="filtro">Categoría</label>
-                        <select id="filtro">
-                            <option value="todos">Todos los productos</option>
-                            <option value="proteinas">Proteínas</option>
-                            <option value="creatinas">Creatinas</option>
-                        </select>
-                    </div>
-                    <button type="button" id="limpiar" class="boton boton-borde">Limpiar filtros</button>
                 </div>
-                <p id="resultados" class="subtitulo" role="status">9 referencias disponibles.</p>
-                <div id="proteinas" class="grupo-catalogo">
-                    <h3 class="titulo-grupo">Proteínas</h3>
-                    <p class="subtitulo">Referencias whey, isolate, caseína y otras presentaciones.</p>
-                    <div class="rejilla">
+            </section>
+
+            <section class="seccion preguntas">
+                <div class="contenedor">
+                    <p class="etiqueta">RESOLVEMOS TUS DUDAS</p>
+                    <h2>Preguntas frecuentes</h2>
+                    <div class="pregunta">
+                        <h3><button class="boton-pregunta" type="button" aria-expanded="false" aria-controls="respuesta-1">¿Hacen envíos a todo Colombia? <span aria-hidden="true">+</span></button></h3>
+                        <p id="respuesta-1" hidden>Sí, realizamos despachos a ciudades principales y municipios en todo el territorio nacional mediante transportadoras aliadas.</p>
+                    </div>
+                    <div class="pregunta">
+                        <h3><button class="boton-pregunta" type="button" aria-expanded="false" aria-controls="respuesta-2">¿Cómo realizo mi pedido? <span aria-hidden="true">+</span></button></h3>
+                        <p id="respuesta-2" hidden>Agrega los suplementos que deseas al carrito para calcular tu total y haz clic en "Pedir por WhatsApp" para coordinar el pago y el envío directamente con nosotros.</p>
+                    </div>
+                    <div class="pregunta">
+                        <h3><button class="boton-pregunta" type="button" aria-expanded="false" aria-controls="respuesta-3">¿Los productos cuentan con garantía de originalidad? <span aria-hidden="true">+</span></button></h3>
+                        <p id="respuesta-3" hidden>Todos nuestros suplementos llegan sellados de fábrica, con fecha de vencimiento vigente y respaldo de distribuidores autorizados.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SECCIÓN 2: PROTEÍNAS -->
+        <div id="vista-proteinas" class="vista" hidden>
+            <section class="banner-seccion">
+                <div class="contenedor">
+                    <p class="etiqueta">CATÁLOGO PLATINO</p>
+                    <h2 class="titulo-banner">Proteínas <span>de alto nivel.</span></h2>
+                    <p class="descripcion">Referencias whey, isolate, caseína, veganas y ganadores de masa para cada objetivo.</p>
+                </div>
+            </section>
+            <section class="seccion contenedor">
+                <div class="campo buscador-caja">
+                    <label for="buscar-proteinas">Buscar proteína</label>
+                    <input id="buscar-proteinas" type="search" placeholder="Ej. Whey, Isolate, Caseína...">
+                </div>
+                <p id="res-proteinas" class="subtitulo" role="status">6 referencias disponibles.</p>
+                <div id="lista-proteinas" class="rejilla">
                     <article class="tarjeta producto">
-                        <img src="assets/img/01-whey-protein-2lb.webp" alt="Envase de Whey Protein 2 lb" width="720" height="540" loading="lazy">
+                        <img src="assets/img/01-whey-protein-2lb.webp" alt="Envase de Whey Protein 2 lb Optimum Nutrition" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Whey Protein 2 lb</h3>
-                            <p>Optimum Nutrition · vainilla</p>
+                            <p>Optimum Nutrition · Vainilla</p>
                             <p class="precio">$189.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Whey Protein 2 lb" data-precio="189900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Whey Protein 2 lb" data-precio="189900">Agregar al carrito</button>
                         </div>
                     </article>
                     <article class="tarjeta producto">
-                        <img src="assets/img/02-whey-isolate-2lb.webp" alt="Envase de Whey Isolate 2 lb" width="720" height="540" loading="lazy">
+                        <img src="assets/img/02-whey-isolate-2lb.webp" alt="Envase de Whey Isolate 2 lb IMN Nutrition" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Whey Isolate 2 lb</h3>
-                            <p>IMN Nutrition · vainilla</p>
+                            <p>IMN Nutrition · Vainilla</p>
                             <p class="precio">$239.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Whey Isolate 2 lb" data-precio="239900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Whey Isolate 2 lb" data-precio="239900">Agregar al carrito</button>
                         </div>
                     </article>
                     <article class="tarjeta producto">
-                        <img src="assets/img/03-mass-gainer-6lb.webp" alt="Envase de Mass Gainer 6 lb" width="720" height="540" loading="lazy">
+                        <img src="assets/img/03-mass-gainer-6lb.webp" alt="Envase de Mass Gainer 6 lb Dymatize" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Mass Gainer 6 lb</h3>
-                            <p>Dymatize · vainilla</p>
+                            <p>Dymatize · Vainilla</p>
                             <p class="precio">$169.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Mass Gainer 6 lb" data-precio="169900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Mass Gainer 6 lb" data-precio="169900">Agregar al carrito</button>
                         </div>
                     </article>
                     <article class="tarjeta producto">
-                        <img src="assets/img/04-caseina-2lb.webp" alt="Envase de Caseína 2 lb" width="720" height="540" loading="lazy">
+                        <img src="assets/img/04-caseina-2lb.webp" alt="Envase de Caseína 2 lb Nutricost" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Caseína 2 lb</h3>
-                            <p>Nutricost · sin sabor</p>
+                            <p>Nutricost · Sin sabor</p>
                             <p class="precio">$219.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Caseína 2 lb" data-precio="219900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Caseína 2 lb" data-precio="219900">Agregar al carrito</button>
                         </div>
                     </article>
                     <article class="tarjeta producto">
-                        <img src="assets/img/05-proteina-vegana-2lb.webp" alt="Envase de Proteína Vegana 2 lb" width="720" height="540" loading="lazy">
+                        <img src="assets/img/05-proteina-vegana-2lb.webp" alt="Envase de Proteína Vegana 2 lb Healthy Sports" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Proteína Vegana 2 lb</h3>
-                            <p>Healthy Sports · vainilla</p>
+                            <p>Healthy Sports · Vainilla</p>
                             <p class="precio">$199.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Proteína Vegana 2 lb" data-precio="199900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Proteína Vegana 2 lb" data-precio="199900">Agregar al carrito</button>
                         </div>
                     </article>
                     <article class="tarjeta producto">
-                        <img src="assets/img/06-whey-protein-5lb.webp" alt="Envase de Whey Protein 5 lb" width="720" height="540" loading="lazy">
+                        <img src="assets/img/06-whey-protein-5lb.webp" alt="Envase de Whey Protein 5 lb Optimum Nutrition" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Whey Protein 5 lb</h3>
-                            <p>Optimum Nutrition · vainilla</p>
+                            <p>Optimum Nutrition · Vainilla</p>
                             <p class="precio">$399.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Whey Protein 5 lb" data-precio="399900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Whey Protein 5 lb" data-precio="399900">Agregar al carrito</button>
                         </div>
                     </article>
-                    </div>
                 </div>
-                <div id="creatinas" class="grupo-catalogo">
-                    <h3 class="titulo-grupo">Creatinas</h3>
-                    <p class="subtitulo">Presentaciones de diferentes marcas y tamaños.</p>
-                    <div class="rejilla">
+            </section>
+        </div>
+
+        <!-- SECCIÓN 3: CREATINAS -->
+        <div id="vista-creatinas" class="vista" hidden>
+            <section class="banner-seccion">
+                <div class="contenedor">
+                    <p class="etiqueta">CATÁLOGO PLATINO</p>
+                    <h2 class="titulo-banner">Creatinas <span>puras.</span></h2>
+                    <p class="descripcion">Fuerza, potencia y recuperación muscular con presentaciones monohidratadas y micronizadas.</p>
+                </div>
+            </section>
+            <section class="seccion contenedor">
+                <div class="campo buscador-caja">
+                    <label for="buscar-creatinas">Buscar creatina</label>
+                    <input id="buscar-creatinas" type="search" placeholder="Ej. Monohidrato, Micronizada...">
+                </div>
+                <p id="res-creatinas" class="subtitulo" role="status">3 referencias disponibles.</p>
+                <div id="lista-creatinas" class="rejilla">
                     <article class="tarjeta producto">
-                        <img src="assets/img/07-creatina-monohidrato-300g.webp" alt="Envase de Creatina Monohidrato 300 g" width="720" height="540" loading="lazy">
+                        <img src="assets/img/07-creatina-monohidrato-300g.webp" alt="Envase de Creatina Monohidrato 300 g Nutricost" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Creatina Monohidrato 300 g</h3>
-                            <p>Nutricost · sin sabor</p>
+                            <p>Nutricost · Sin sabor</p>
                             <p class="precio">$99.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Creatina Monohidrato 300 g" data-precio="99900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Creatina Monohidrato 300 g" data-precio="99900">Agregar al carrito</button>
                         </div>
                     </article>
                     <article class="tarjeta producto">
-                        <img src="assets/img/08-creatina-monohidrato-500g.webp" alt="Envase de Creatina Monohidrato 500 g" width="720" height="540" loading="lazy">
+                        <img src="assets/img/08-creatina-monohidrato-500g.webp" alt="Envase de Creatina Monohidrato 500 g IMN Nutrition" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Creatina Monohidrato 500 g</h3>
                             <p>IMN Nutrition · 500 g</p>
                             <p class="precio">$149.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Creatina Monohidrato 500 g" data-precio="149900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Creatina Monohidrato 500 g" data-precio="149900">Agregar al carrito</button>
                         </div>
                     </article>
                     <article class="tarjeta producto">
-                        <img src="assets/img/09-creatina-micronizada-300g.webp" alt="Envase de Creatina Micronizada 300 g" width="720" height="540" loading="lazy">
+                        <img src="assets/img/09-creatina-micronizada-300g.webp" alt="Envase de Creatina Micronizada 300 g Optimum Nutrition" width="720" height="540" loading="lazy">
                         <div class="tarjeta-info">
                             <h3>Creatina Micronizada 300 g</h3>
-                            <p>Optimum Nutrition · sin sabor</p>
+                            <p>Optimum Nutrition · Sin sabor</p>
                             <p class="precio">$109.900 COP</p>
-                            <button type="button" class="boton agregar" data-nombre="Creatina Micronizada 300 g" data-precio="109900">Agregar al carrito demo</button>
+                            <button type="button" class="boton agregar" data-nombre="Creatina Micronizada 300 g" data-precio="109900">Agregar al carrito</button>
                         </div>
                     </article>
+                </div>
+            </section>
+        </div>
+
+        <!-- SECCIÓN 4: CARRITO -->
+        <div id="vista-carrito" class="vista" hidden>
+            <section class="banner-seccion">
+                <div class="contenedor">
+                    <p class="etiqueta">TU SELECCIÓN</p>
+                    <h2 class="titulo-banner">Tu <span>carrito.</span></h2>
+                    <p class="descripcion">Revisa tus productos, calcula el total y envía tu pedido directamente por WhatsApp.</p>
+                </div>
+            </section>
+            <section class="seccion contenedor">
+                <div class="panel">
+                    <p id="carrito-vacio">Tu carrito está vacío. Explora nuestras proteínas o creatinas para agregar productos.</p>
+                    <ul id="lista-carrito" class="lista-carrito" aria-label="Productos en el carrito"></ul>
+                    <div class="resumen-carrito">
+                        <p>Total estimado: <strong id="total-carrito">$0 COP</strong></p>
+                        <div class="acciones">
+                            <button type="button" id="vaciar-carrito" class="boton boton-borde" disabled>Vaciar carrito</button>
+                            <button type="button" id="pedir-whatsapp" class="boton" disabled>Pedir por WhatsApp</button>
+                        </div>
                     </div>
+                    <p id="estado-carrito" role="status" class="mensaje"></p>
                 </div>
-            </div>
-        </section>
-        
-        <section class="seccion contenedor" id="carrito">
-            <p class="etiqueta">INTERACCIÓN DE DEMOSTRACIÓN</p>
-            <h2>Carrito demo</h2>
-            <p class="subtitulo">Prueba agregar o quitar referencias y calcular el total. No se puede realizar un pedido real.</p>
-            <div class="panel">
-                <p id="carrito-vacio">Todavía no has agregado referencias.</p>
-                <ul id="lista-carrito" class="lista-carrito" aria-label="Referencias seleccionadas"></ul>
-                <div class="resumen-carrito">
-                    <p>Total de ejemplo: <strong id="total-carrito">$0 COP</strong></p>
-                    <button type="button" id="vaciar-carrito" class="boton boton-borde" disabled>Vaciar carrito</button>
+            </section>
+        </div>
+
+        <!-- SECCIÓN 5: CONTACTO -->
+        <div id="vista-contacto" class="vista" hidden>
+            <section class="banner-seccion">
+                <div class="contenedor">
+                    <p class="etiqueta">ATENCIÓN AL CLIENTE</p>
+                    <h2 class="titulo-banner">Hablemos <span>directo.</span></h2>
+                    <p class="descripcion">¿Necesitas asesoría para elegir tu suplemento? Contáctanos por nuestros canales oficiales.</p>
                 </div>
-                <p id="estado-carrito" role="status" class="mensaje"></p>
-            </div>
-        </section>
-        
-        <section class="seccion preguntas" id="preguntas">
-            <div class="contenedor">
-                <p class="etiqueta">INFORMACIÓN</p>
-                <h2>Preguntas frecuentes</h2>
-                <div class="pregunta"><h3><button class="boton-pregunta" type="button" aria-expanded="false" aria-controls="respuesta-1">¿Cómo funciona el catálogo? <span aria-hidden="true">+</span></button></h3><p id="respuesta-1" hidden>Las referencias están organizadas por categoría. Puedes buscar por nombre o seleccionar una categoría para reducir los resultados.</p></div>
-                <div class="pregunta"><h3><button class="boton-pregunta" type="button" aria-expanded="false" aria-controls="respuesta-2">¿Puedo realizar una compra? <span aria-hidden="true">+</span></button></h3><p id="respuesta-2" hidden>No. El carrito es una demostración académica que calcula un total local y no permite pagos ni pedidos.</p></div>
-                <div class="pregunta"><h3><button class="boton-pregunta" type="button" aria-expanded="false" aria-controls="respuesta-3">¿Se envían los datos del formulario? <span aria-hidden="true">+</span></button></h3><p id="respuesta-3" hidden>No. La validación ocurre en tu navegador y no se envía ni se almacena información personal.</p></div>
-            </div>
-        </section>
-        
-        <section class="seccion contenedor" id="contacto">
-            <p class="etiqueta">CONTACTO</p>
-            <h2>Hablemos</h2>
-            <p class="subtitulo">Prueba el formulario con datos ficticios.</p>
-            <div class="contacto-columnas">
-                <form id="formulario" class="panel formulario" novalidate>
-                    <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" placeholder="Nombre de ejemplo" required minlength="2" aria-describedby="error-nombre"><small id="error-nombre" class="error"></small></div>
-                    <div class="campo"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" placeholder="usuario@example.com" required aria-describedby="error-correo"><small id="error-correo" class="error"></small></div>
-                    <div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe un mensaje de prueba" required minlength="10" aria-describedby="error-mensaje"></textarea><small id="error-mensaje" class="error"></small></div>
-                    <button type="submit" class="boton">Validar mensaje</button>
-                    <p id="estado-formulario" class="mensaje" role="status"></p>
-                </form>
-                <aside class="panel datos">
-                    <h3>Sobre este proyecto</h3>
-                    <p><strong>Marca</strong><br>PLATINO</p>
-                    <p><strong>Modalidad</strong><br>Prototipo académico grupal</p>
-                    <p><strong>Correo de ejemplo</strong><br>contacto@example.com</p>
-                    <p><strong>Alcance</strong><br>Demostración de catálogo, sin comercio real.</p>
-                </aside>
-            </div>
-        </section>
+            </section>
+            <section class="seccion contenedor">
+                <div class="contacto-columnas">
+                    <form id="formulario" class="panel formulario" novalidate>
+                        <div class="campo">
+                            <label for="nombre">Nombre completo</label>
+                            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required minlength="2" aria-describedby="error-nombre">
+                            <small id="error-nombre" class="error"></small>
+                        </div>
+                        <div class="campo">
+                            <label for="correo">Correo electrónico</label>
+                            <input id="correo" name="correo" type="email" placeholder="tu-correo@ejemplo.com" required aria-describedby="error-correo">
+                            <small id="error-correo" class="error"></small>
+                        </div>
+                        <div class="campo">
+                            <label for="mensaje">Consulta o pedido</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos qué suplemento buscas o en qué ciudad te encuentras..." required minlength="10" aria-describedby="error-mensaje"></textarea>
+                            <small id="error-mensaje" class="error"></small>
+                        </div>
+                        <button type="submit" class="boton">Validar consulta</button>
+                        <p id="estado-formulario" class="mensaje" role="status"></p>
+                    </form>
+
+                    <aside class="panel datos">
+                        <h3>Canales de contacto</h3>
+                        <p><strong>Cobertura</strong><br>Envíos a todo Colombia</p>
+                        <p><strong>WhatsApp y teléfono</strong><br><a class="enlace-contacto" href="https://wa.me/573229268803" target="_blank" rel="noopener noreferrer">+57 322 926 8803</a></p>
+                        <p><strong>Correo electrónico</strong><br><a class="enlace-contacto" href="mailto:juan2sebastian16@gmail.com">juan2sebastian16@gmail.com</a></p>
+                        <p><strong>Horario de atención</strong><br>Lunes a sábado · 8:00 a. m. a 7:00 p. m.</p>
+                        <div class="acciones">
+                            <a class="boton" href="https://wa.me/573229268803?text=Hola%20PLATINO%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20suplementos." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+                            <a class="boton boton-borde" href="tel:+573229268803">Llamar ahora</a>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+        </div>
     </main>
+
     <footer class="pie">
         <div class="contenedor">
-            <div class="pie-fila"><a class="marca" href="#inicio">PLATI<span>NO</span></a><nav aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#proteinas">Proteínas</a><a href="#creatinas">Creatinas</a><a href="#contacto">Contacto</a></nav></div>
-            <p>© 2026 PLATINO · Proyecto académico. Imágenes y marcas pertenecen a sus respectivos titulares.</p>
+            <div class="pie-fila">
+                <a class="marca" href="#inicio" data-vista="inicio" aria-label="PLATINO, inicio">
+                    <span class="marca-texto">
+                        <span class="marca-plata">PLATI</span><span class="marca-n">N</span><span class="marca-plata">O</span>
+                    </span>
+                </a>
+                <nav aria-label="Navegación del pie">
+                    <a href="#inicio" data-vista="inicio">Inicio</a>
+                    <a href="#proteinas" data-vista="proteinas">Proteínas</a>
+                    <a href="#creatinas" data-vista="creatinas">Creatinas</a>
+                    <a href="#contacto" data-vista="contacto">Contacto</a>
+                </nav>
+            </div>
+            <p>© 2026 PLATINO Suplementación Deportiva · Envíos a todo Colombia · <a href="mailto:juan2sebastian16@gmail.com">juan2sebastian16@gmail.com</a> · <a href="tel:+573229268803">+57 322 926 8803</a></p>
         </div>
     </footer>
 </body>

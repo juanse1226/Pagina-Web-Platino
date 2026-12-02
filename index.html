@@ -12,12 +12,27 @@
     <header class="encabezado">
         <div class="contenedor barra">
             <a class="marca" href="#inicio" data-vista="inicio" aria-label="PLATINO, inicio">
-                <span class="marca-texto">
-                    <span class="marca-plata">PLATI</span><span class="marca-n">N</span><span class="marca-plata">O</span>
-                </span>
-                <svg class="marca-icono" viewBox="0 0 36 44" aria-hidden="true">
-                    <circle cx="16" cy="12" r="4" fill="#f5b800"/>
-                    <path d="M14 2 C30 11 34 27 17 42 C24 31 24 24 18 22 C13 20 8 20 3 20 C11 17 18 17 22 15 C24 11 21 6 14 2 Z" fill="#c7cbd1"/>
+                <svg class="logo-platino" viewBox="0 0 380 120" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="plata-nav" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f3f5f8"/>
+                            <stop offset="45%" stop-color="#a8aeb8"/>
+                            <stop offset="72%" stop-color="#e2e6ec"/>
+                            <stop offset="100%" stop-color="#707682"/>
+                        </linearGradient>
+                        <linearGradient id="oro-nav" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffe766"/>
+                            <stop offset="55%" stop-color="#f5b800"/>
+                            <stop offset="100%" stop-color="#c98400"/>
+                        </linearGradient>
+                    </defs>
+                    <text x="0" y="0" transform="translate(18, 84) skewX(-16)" fill="url(#plata-nav)" font-family="'Arial Black', Arial, sans-serif" font-size="56" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs">PLATI</text>
+                    <text x="0" y="0" transform="translate(274, 84) skewX(-16)" fill="url(#plata-nav)" font-family="'Arial Black', Arial, sans-serif" font-size="56" font-weight="900" textLength="50" lengthAdjust="spacingAndGlyphs">O</text>
+                    <rect x="14" y="93" width="222" height="4.5" fill="url(#oro-nav)"/>
+                    <rect x="264" y="93" width="56" height="4.5" fill="url(#oro-nav)"/>
+                    <path d="M 204 84 L 234 14 L 254 62 L 266 28 L 286 28 L 248 114 L 229 54 L 219 84 Z" fill="url(#oro-nav)" stroke="#b37200" stroke-width="1"/>
+                    <ellipse cx="334" cy="23" rx="6.5" ry="9" transform="rotate(-22 334 23)" fill="url(#oro-nav)"/>
+                    <path d="M 322 4 C 364 22, 376 62, 330 112 C 352 82, 354 56, 342 46 C 332 39, 318 39, 300 41 C 320 33, 336 33, 346 28 C 352 18, 340 10, 322 4 Z" fill="url(#plata-nav)"/>
                 </svg>
             </a>
 
@@ -313,9 +328,28 @@
         <div class="contenedor">
             <div class="pie-fila">
                 <a class="marca" href="#inicio" data-vista="inicio" aria-label="PLATINO, inicio">
-                    <span class="marca-texto">
-                        <span class="marca-plata">PLATI</span><span class="marca-n">N</span><span class="marca-plata">O</span>
-                    </span>
+                    <svg class="logo-platino logo-pie" viewBox="0 0 380 120" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="plata-pie" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f3f5f8"/>
+                                <stop offset="45%" stop-color="#a8aeb8"/>
+                                <stop offset="72%" stop-color="#e2e6ec"/>
+                                <stop offset="100%" stop-color="#707682"/>
+                            </linearGradient>
+                            <linearGradient id="oro-pie" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffe766"/>
+                                <stop offset="55%" stop-color="#f5b800"/>
+                                <stop offset="100%" stop-color="#c98400"/>
+                            </linearGradient>
+                        </defs>
+                        <text x="0" y="0" transform="translate(18, 84) skewX(-16)" fill="url(#plata-pie)" font-family="'Arial Black', Arial, sans-serif" font-size="56" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs">PLATI</text>
+                        <text x="0" y="0" transform="translate(274, 84) skewX(-16)" fill="url(#plata-pie)" font-family="'Arial Black', Arial, sans-serif" font-size="56" font-weight="900" textLength="50" lengthAdjust="spacingAndGlyphs">O</text>
+                        <rect x="14" y="93" width="222" height="4.5" fill="url(#oro-pie)"/>
+                        <rect x="264" y="93" width="56" height="4.5" fill="url(#oro-pie)"/>
+                        <path d="M 204 84 L 234 14 L 254 62 L 266 28 L 286 28 L 248 114 L 229 54 L 219 84 Z" fill="url(#oro-pie)" stroke="#b37200" stroke-width="1"/>
+                        <ellipse cx="334" cy="23" rx="6.5" ry="9" transform="rotate(-22 334 23)" fill="url(#oro-pie)"/>
+                        <path d="M 322 4 C 364 22, 376 62, 330 112 C 352 82, 354 56, 342 46 C 332 39, 318 39, 300 41 C 320 33, 336 33, 346 28 C 352 18, 340 10, 322 4 Z" fill="url(#plata-pie)"/>
+                    </svg>
                 </a>
                 <nav aria-label="Navegación del pie">
                     <a href="#inicio" data-vista="inicio">Inicio</a>

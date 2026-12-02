@@ -36,12 +36,10 @@ h2 { font-size: 28px; margin-bottom: 8px; }
 .boton-borde { background: var(--blanco); border-color: var(--borde); color: var(--negro); }
 .boton-borde:hover:not(:disabled) { background: #e9ebef; }
 
-/* Logo PLATINO (plateado + N dorada + silueta) */
-.marca { display: inline-flex; align-items: center; gap: 4px; line-height: 1; }
-.marca-texto { display: inline-flex; align-items: baseline; font-size: 26px; font-weight: 900; font-style: italic; letter-spacing: -1px; padding-bottom: 4px; border-bottom: 3px solid var(--amarillo); }
-.marca-plata { background: linear-gradient(180deg, #f1f3f6 0%, var(--platino) 55%, var(--platino-oscuro) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.marca-n { font-size: 1.24em; line-height: 0.82; color: var(--amarillo); text-shadow: 0 2px 8px rgba(245, 184, 0, .35); margin: 0 -1px; }
-.marca-icono { width: 28px; height: 34px; flex-shrink: 0; }
+/* Logo PLATINO */
+.marca { display: inline-flex; align-items: center; }
+.logo-platino { height: 44px; width: auto; display: block; }
+.logo-pie { height: 38px; }
 
 /* Barra superior (Hotbar) */
 .encabezado { background: var(--negro); color: var(--blanco); position: sticky; top: 0; z-index: 5; border-bottom: 2px solid var(--amarillo); }
@@ -129,7 +127,7 @@ h2 { font-size: 28px; margin-bottom: 8px; }
 }
 @media (min-width: 900px) {
     .barra { flex-wrap: nowrap; min-height: 74px; }
-    .marca-texto { font-size: 28px; }
+    .logo-platino { height: 50px; }
     .boton-menu { display: none; }
     .navegacion { display: flex; flex-basis: auto; flex-direction: row; order: 0; gap: 10px; padding-top: 0; }
     .hero-contenido { padding: 80px 0; }
